@@ -4,7 +4,7 @@ export default function Login({initialUsername ="", onLogin}) {
 
     const [username, setUsername] = useState(initialUsername);
     const [password, setPassword] = useState("");
-    const [message, setMessage] = useState("");
+    const [, setMessage] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
 
     async function handleLogin(event) {

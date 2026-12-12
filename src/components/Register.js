@@ -4,7 +4,7 @@ export default function Register({onRegistered, onShowLogin}) {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const [message, setMessage] = useState("");
+    const [, setMessage] = useState("");
 
     const handleRegister = async (e) => {
         e.preventDefault();
