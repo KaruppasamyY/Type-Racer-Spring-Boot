@@ -1,9 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { setTimer } from "../Actions";
-import car1 from "../images/car_red.png"
-import trophy from "../images/flag_finish.png"
-import track from "../images/track_tile.png"
 import RaceTrack from "./RaceTrack";
 
 export default function Hero({user}) {
@@ -13,13 +10,13 @@ export default function Hero({user}) {
 
     const [isRunning, setIsRunning] = useState(false);
     const [text, setText] = useState('');
-    const [latestWord, setLatestWord] = useState('');
-    const [latestLetter, setLatestLetter] = useState('');
+    const [, setLatestWord] = useState('');
+    const [, setLatestLetter] = useState('');
     const [quotes, setQuotes] = useState([]);
     const [quote, setQuote] = useState(null);
     const [wpm, setWpm] = useState(0);
     const [lengthOfQuote, setLengthOfQuote] = useState(0);
-    const [quoteId, setQuoteId] = useState("");
+    const [, setQuoteId] = useState("");
     const [message, setMessage] = useState("");
 
     const [raceId, setRaceId] = useState("");
@@ -60,14 +57,14 @@ export default function Hero({user}) {
         ? Array.from(text).some((character, index) => character !== quote[index])
         : false;
 
-    const track_width = 695; //Race Distance
-    const car_width = -18;
-    const max_travel = track_width - car_width;
+    // const track_width = 695; //Race Distance
+    // const car_width = -18;
+    // const max_travel = track_width - car_width;
 
-    const progressRatio = lengthOfQuote > 0
-        ? correctLength / lengthOfQuote
-        : 0;
-    const car_X = progressRatio * max_travel;
+    // const progressRatio = lengthOfQuote > 0
+    //     ? correctLength / lengthOfQuote
+    //     : 0;
+    // const car_X = progressRatio * max_travel;
 
     // calculating the wpm
     useEffect(() => {
