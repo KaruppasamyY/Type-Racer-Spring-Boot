@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_BASE_URL from "../config/api";
 
 export default function Login({initialUsername ="", onLogin}) {
 
@@ -13,7 +14,7 @@ export default function Login({initialUsername ="", onLogin}) {
         setIsSubmitting(true);
 
         try{
-            const response = await fetch("http://localhost:8080/api/users/login", {
+            const response = await fetch(`${API_BASE_URL}/api/users/login`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

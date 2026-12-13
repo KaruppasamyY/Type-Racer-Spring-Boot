@@ -3,6 +3,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { setTimer } from "../Actions";
 import RaceTrack from "./RaceTrack";
 
+import API_BASE_URL from "../config/api";
+
 export default function Hero({user}) {
 
     const timer = useSelector(state => state.timer);
@@ -110,7 +112,7 @@ export default function Hero({user}) {
                 timeoutSubmitted.current = true;
 
                 fetch(
-                    `http://localhost:8080/api/participants/race/${raceId}/timeout`,
+                    `${API_BASE_URL}/api/participants/race/${raceId}/timeout`,
                     { method: "PUT" }
                 ).catch((error) => {
                     timeoutSubmitted.current = false;
@@ -138,7 +140,7 @@ export default function Hero({user}) {
         const refreshPlayers = async () => {
             try {
                 const response = await fetch(
-                    `http://localhost:8080/api/races/${raceId}/lobby`
+                    `${API_BASE_URL}/api/races/${raceId}/lobby`
                 );
 
                 if (!response.ok) {
@@ -180,7 +182,7 @@ export default function Hero({user}) {
             try {
                 const { typedChars, wpm: currentWpm } = progressRef.current;
                 const response = await fetch(
-                    `http://localhost:8080/api/participants/${participantId}/progress?typedChars=${typedChars}&wpm=${currentWpm}`,
+                    `${API_BASE_URL}/api/participants/${participantId}/progress?typedChars=${typedChars}&wpm=${currentWpm}`,
                     { method: "PUT" }
                 );
 
@@ -211,7 +213,7 @@ export default function Hero({user}) {
         const refreshPlayers = async () => {
             try {
                 const response = await fetch(
-                    `http://localhost:8080/api/races/${raceId}/lobby`
+                    `${API_BASE_URL}/api/races/${raceId}/lobby`
                 );
 
                 if (!response.ok) {
@@ -287,7 +289,7 @@ export default function Hero({user}) {
             await new Promise((resolve) => window.setTimeout(resolve, 500));
 
             const response = await fetch(
-                `http://localhost:8080/api/races/${race.race_id}/lobby`
+                `${API_BASE_URL}/api/races/${race.race_id}/lobby`
             );
 
             if (!response.ok) {
@@ -330,7 +332,7 @@ export default function Hero({user}) {
         try {
             const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
 
-            const response = await fetch("http://localhost:8080/api/races/match", {
+            const response = await fetch(`${API_BASE_URL}/api/races/match`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -393,7 +395,7 @@ export default function Hero({user}) {
 
         try {
             const response = await fetch(
-                `http://localhost:8080/api/participants/${participantId}/finish?wpm=${finalWpm}&typedChars=${quote.length}`,
+                `${API_BASE_URL}/api/participants/${participantId}/finish?wpm=${finalWpm}&typedChars=${quote.length}`,
                 { method: "PUT" }
             );
 

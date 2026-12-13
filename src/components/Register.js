@@ -1,4 +1,5 @@
 import { useState } from "react"
+import API_BASE_URL from "../config/api";
 
 export default function Register({onRegistered, onShowLogin}) {
 
@@ -10,7 +11,7 @@ export default function Register({onRegistered, onShowLogin}) {
         e.preventDefault();
 
         try {
-            const response = await fetch("http://localhost:8080/api/users/register", {
+            const response = await fetch(`${API_BASE_URL}/api/users/register`, {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({user_name: username, pwd: password}),
